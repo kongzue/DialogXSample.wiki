@@ -129,7 +129,9 @@ CustomWheelPickerDialog.build()
         });
 ```
 
-要完成联动，您需要自行处理多个列表项的数据变化，可以通过下述 API 完成对已添加的列表内数据的更换，您也可以 [查看样例代码(链接的代码中 onCustomWheelPicker 方法)](https://github.com/kongzue/DialogXSample/blob/master/app/src/main/java/com/kongzue/dialogxsampledemo/MainActivity.java) 了解联动工作的范例。
+要完成联动，您需要自行处理多个列表项的数据变化，可以通过下述 API 完成对已添加的列表内数据的更换。
+
+您也可以 [查看样例代码(链接的代码中 onCustomWheelPicker 方法)](https://github.com/kongzue/DialogXSample/blob/21baa7ada43d3e406605b19b8bbcb0058506fe96/app/src/main/java/com/kongzue/dialogxsampledemo/MainActivity.java#L190) 了解联动工作的范例。
 
 更多 API：
 ```
