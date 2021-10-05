@@ -88,7 +88,9 @@ ShareDialog.build()
 更多 API：
 ```
 .setTitle("Title")  //设置标题
-shareData.setRadius(radius)    //启用强制圆角
+
+//ShareData
+shareData.setRadius(radius)    //启用强制圆角裁切（像素，基于原图像素裁切）
 ```
 
 ### 自定义联动滚动选择对话框
