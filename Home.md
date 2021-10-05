@@ -123,8 +123,7 @@ CustomWheelPickerDialog.build()
              */
             @Override
             public void onSelected(CustomWheelPickerDialog picker, String text, String[] selectedTexts, int[] selectedIndex) {
-                ((Button) view).setText(text);
-                defaultCustomWheelSelect = selectedIndex;
+                
             }
         });
 ```
