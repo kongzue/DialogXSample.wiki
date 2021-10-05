@@ -144,10 +144,14 @@ CustomWheelPickerDialog.build()
 
 简单例子：
 ```
-
+ReplyDialog.build()
+        .setTitle("回复 @Kongzue:")  //设置标题
+        .setReplyButtonText("发送")  //设置按钮文字
+        .setContentHint("请输入回复内容...")  //设置输入内容提示
+        .show();
 ```
 
 更多 API：
 ```
-
+.setContent("内容")  //设置默认输入内容文本
 ```
