@@ -3,6 +3,7 @@ DialogXSample APIs
 ### 地址滚动选择对话框
 
 简单例子：
+
 ```
 CityPickerDialog.build()
         .show(new OnCitySelected() {
@@ -22,6 +23,7 @@ CityPickerDialog.build()
 ```
 
 更多 API：
+
 ```
 .setTitle("Title")  //设置标题
 .setDefaultSelect("陕西省", "西安市", "未央区")  //设置默认选中的省市区
@@ -30,6 +32,7 @@ CityPickerDialog.build()
 ### 日期滚动选择对话框
 
 简单例子：
+
 ```
 DatePickerDialog.build()
         .show(new OnDateSelected() {
@@ -48,6 +51,7 @@ DatePickerDialog.build()
 ```
 
 更多 API：
+
 ```
 .setTitle("Title")  //设置标题
 .setMinTime(1990, 5, 20)            //指定最小可选日期 1990年5月20日
@@ -55,9 +59,73 @@ DatePickerDialog.build()
 .setDefaultSelect(defaultYear, defaultMonth, defaultDay)    //设置默认选中日期
 ```
 
+### 日历选择对话框（单选）
+
+简单例子：
+
+```
+CalendarDialog.build()
+        .show(new OnDateSelected() {
+            /**
+             * 此处为回调，
+             * @param text 直接返回默认文本，例如“2021-9-25”
+             * @param year  年
+             * @param month 月
+             * @param day   日
+             */
+            @Override
+            public void onSelect(String text, int year, int month, int day) {
+            
+            }
+        });
+```
+
+更多 API：
+
+```
+.setMinTime(1990, 5, 20)            //指定最小可选日期 1990年5月20日
+.setMaxTime(2030, 2, 10)            //指定最大可选日期 2030年2月10日
+.setDefaultSelect(defaultYear, defaultMonth, defaultDay)    //设置默认选中日期
+```
+
+### 日历选择对话框（多选）
+
+简单例子：
+
+```
+CalendarDialog.build()
+        .show(new OnMultiDateSelected() {
+            /**
+             * 此处为回调，
+             * @param startText 起始日期文本，例如“2021-9-25”
+             * @param endText 截至日期文本，例如“2021-9-26”
+             * @param startYear  起始日期年
+             * @param startMonth 起始日期月
+             * @param startDay   起始日期日
+             * @param endYear    截至日期年
+             * @param endMonth   截至日期月
+             * @param endDay     截至日期日
+             */
+            @Override
+                    public void onSelect(String startText, String endText, int startYear, int startMonth, int startDay, int endYear, int endMonth, int endDay) {
+            
+            }
+        });
+```
+
+更多 API：
+
+```
+.setMinTime(1990, 5, 20)            //指定最小可选日期 1990年5月20日
+.setMaxTime(2030, 2, 10)            //指定最大可选日期 2030年2月10日
+.setDefaultSelect(defaultYear, defaultMonth, defaultDay, defaultEndYear, defaultEndMonth, defaultEndDay)    //设置默认选中日期
+.setMaxMultiDay(3)					//设置最多选3天
+```
+
 ### 分享选择对话框（纵向堆叠图标样式）
 
 简单例子：
+
 ```
 List<ShareData> shareDataList = new ArrayList<>();
 shareDataList.add(new ShareData(MainActivity.this, "QQ", R.mipmap.img_qq_ios));
@@ -86,6 +154,7 @@ ShareDialog.build()
 ```
 
 更多 API：
+
 ```
 .setTitle("Title")  //设置标题
 
@@ -96,6 +165,7 @@ shareData.setRadius(radius)    //启用强制圆角裁切（像素，基于原�
 ### 自定义联动滚动选择对话框
 
 简单例子：
+
 ```
 CustomWheelPickerDialog.build()
         .addWheel(new String[]{"小学", "初中", "高中"})    //添加列表项
@@ -133,6 +203,7 @@ CustomWheelPickerDialog.build()
 您也可以 [查看样例代码(链接的代码中 onCustomWheelPicker 方法)](https://github.com/kongzue/DialogXSample/blob/21baa7ada43d3e406605b19b8bbcb0058506fe96/app/src/main/java/com/kongzue/dialogxsampledemo/MainActivity.java#L190) 了解联动工作的范例。
 
 更多 API：
+
 ```
 .addWheel(new String[]{"语文组", "数学组", "英语组", "美术组", "音乐组"})  //添加更多的滑动项
 .setDefaultSelect(0, 3)  //设置第1个滑动组件默认选中第4项（请指定索引值）
@@ -146,6 +217,7 @@ CustomWheelPickerDialog.build()
 ### 底部弹出的评论输入对话框
 
 简单例子：
+
 ```
 ReplyDialog.build()
         .setTitle("回复 @Kongzue:")  //设置标题
@@ -155,6 +227,7 @@ ReplyDialog.build()
 ```
 
 更多 API：
+
 ```
 .setContent("内容")  //设置默认输入内容文本
 ```
