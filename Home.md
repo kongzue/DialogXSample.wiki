@@ -231,3 +231,28 @@ ReplyDialog.build()
 ```
 .setContent("内容")  //设置默认输入内容文本
 ```
+
+# 修改对话框文案及颜色的方式
+
+例如针对 CalendarDialog，要修改其文案，请直接在 app 中的资源 res/strings.xml 或 res/colors.xml 中创建如下对于的字段：
+
+修改文案：
+```
+    <string name="dialogx_date_picker_please_select_date">请选择日期</string>
+    <string name="dialogx_date_picker_ok_button">确定</string>
+    <string name="dialogx_date_picker_dialog_cancel">取消</string>
+    <string name="dialogx_date_sunday">周日</string>
+    <string name="dialogx_date_monday">周一</string>
+    <string name="dialogx_date_tuesday">周二</string>
+    <string name="dialogx_date_wednesday">周三</string>
+    <string name="dialogx_date_thursday">周四</string>
+    <string name="dialogx_date_friday">周五</string>
+    <string name="dialogx_date_saturday">周六</string>
+    <string name="error_dialogx_calendardialog_max_multi_select">请选择允许范围内的日期</string>
+```
+修改颜色：
+```
+    <color name="dialogXCalendarToday">#EB4D3D</color>
+    <color name="dialogXCalendarSelected">#EB4D3D</color>
+```
+其他对话框类似，多语言也可以通过复写上述 name 的资源实现。
