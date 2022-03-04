@@ -1,4 +1,4 @@
-DialogXSample APIs
+# DialogXSample APIs
 
 ### 地址滚动选择对话框
 
@@ -232,11 +232,87 @@ ReplyDialog.build()
 .setContent("内容")  //设置默认输入内容文本
 ```
 
-# 修改对话框文案及颜色的方式
+### 文件选择对话框
+
+要使用文件选择，请在 AndroidManifest.xml 的 `<Application>` 标签中插入属性：
+
+```xml
+android:requestLegacyExternalStorage="true"
+```
+
+然后在 Activity 中添加：
+
+```java
+FileDialog fileDialog;
+
+@Override
+public void onRequestPermissionsResult(int requestCode, @NonNull String[] permissions, @NonNull int[] grantResults) {
+    super.onRequestPermissionsResult(requestCode, permissions, grantResults);
+    if (fileDialog != null) {
+        fileDialog.onRequestPermissionsResult(requestCode, permissions, grantResults);
+    }
+}
+```
+
+在申请权限时会自动处理相关业务。
+
+选择文件简单例子：
+
+```java
+FileDialog.build().selectFile(new FileSelectCallBack() {
+    @Override
+    public void onSelect(File file, String filePath) {
+        PopTip.show("选择的文件：" + filePath);
+    }
+});
+```
+
+选择文件夹：
+
+```java
+FileDialog.build().selectFolder(new FileSelectCallBack() {
+    @Override
+    public void onSelect(File file, String filePath) {
+        PopTip.show("选择的文件夹：" + filePath);
+    }
+});
+```
+
+多选文件：
+
+```java
+FileDialog.build().setMaxSelectionNumber(3)		//设置最多选3个文件
+        .selectFile(new FileSelectCallBack() {
+            @Override
+            public void onMultiSelect(File[] file, String[] filePath) {
+                for (String path : filePath) {
+                    Log.i(">>>", "选中的文件: " + path);
+                }
+                PopTip.show("选中了" + filePath.length + "个文件");
+            }
+        });
+```
+
+限定类型：
+
+```java
+FileDialog.build().setSuffixArray(new String[]{".jpg"})		//只允许 jpg 后缀
+        .selectFile(new FileSelectCallBack() {
+            @Override
+            public void onSelect(File file, String filePath) {
+                PopTip.show("选择的文件：" + filePath);
+            }
+        });
+```
+
+另外也可以通过 `setMimeTypes(...)` 设置文件 MimeType 类型限制；
+
+# 修改对话框文案/颜色/图标的方式
 
 例如针对 CalendarDialog，要修改其文案，请直接在 app 中的资源 res/strings.xml 或 res/colors.xml 中创建如下对于的字段：
 
 修改文案：
+
 ```
     <string name="dialogx_date_picker_please_select_date">请选择日期</string>
     <string name="dialogx_date_picker_ok_button">确定</string>
@@ -250,9 +326,16 @@ ReplyDialog.build()
     <string name="dialogx_date_saturday">周六</string>
     <string name="error_dialogx_calendardialog_max_multi_select">请选择允许范围内的日期</string>
 ```
+
 修改颜色：
+
 ```
     <color name="dialogXCalendarToday">#EB4D3D</color>
     <color name="dialogXCalendarSelected">#EB4D3D</color>
 ```
+
+修改图标：
+
+只需要提供与对话框资源相同名称的资源文件，直接放在 App 的 res 资源目录里即可。
+
 其他对话框类似，多语言也可以通过复写上述 name 的资源实现。
